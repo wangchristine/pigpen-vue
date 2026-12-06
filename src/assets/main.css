@@ -1,5 +1,10 @@
 @import "./base.css";
 
+.v-container.page-container {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
 /* #app {
   max-width: 1280px;
   margin: 0 auto;

@@ -5,7 +5,7 @@ const cards = ref(["Today", "Yesterday"]);
 </script>
 
 <template>
-  <v-container class="home-container py-4 py-sm-8 px-4 px-sm-6" fluid>
+  <v-container class="page-container home-container py-4 py-sm-8 px-4 px-sm-6" fluid>
     <div class="page-heading mb-6">
       <div class="text-overline text-primary">Overview</div>
       <h1 class="text-h4 font-weight-medium">Dashboard</h1>
@@ -39,11 +39,6 @@ const cards = ref(["Today", "Yesterday"]);
 </template>
 
 <style scoped>
-.home-container {
-  max-width: 1440px;
-  margin: 0 auto;
-}
-
 .summary-card {
   min-height: 116px;
 }

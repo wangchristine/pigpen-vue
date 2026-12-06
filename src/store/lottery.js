@@ -5,6 +5,12 @@ import { parseDate } from "@/utils/date";
 
 export const useLotteryStore = defineStore("lottery", () => {
   const lotteryList = ref([]);
+  const lotteryPagination = ref({
+    page: 1,
+    perPage: 10,
+    total: 0,
+    totalPages: 1,
+  });
   const initData = ref({
     title: "",
     link: "",
@@ -24,12 +30,24 @@ export const useLotteryStore = defineStore("lottery", () => {
     announceDates: (data.announceDates ?? []).map((date) => parseDate(date)),
   });
 
-  const getLotteries = async () => {
-    return await apiGetLotteries().then((res) => {
-      lotteryList.value = res.data.map((item) => ({
+  const getLotteries = async (params = {}) => {
+    return await apiGetLotteries(params).then((res) => {
+      const { data, page, perPage, total, totalPages } = res.data;
+
+      lotteryList.value = data.map((item) => ({
         ...normalizeLotteryFormData(item),
         createdAt: parseDate(item.createdAt),
+        updatedAt: parseDate(item.updatedAt),
       }));
+
+      lotteryPagination.value = {
+        page: Number(page),
+        perPage: Number(perPage),
+        total: Number(total),
+        totalPages: Number(totalPages),
+      };
+
+      return res;
     });
   };
 
@@ -79,6 +97,7 @@ export const useLotteryStore = defineStore("lottery", () => {
 
   return {
     lotteryList,
+    lotteryPagination,
     initData,
     formData,
 

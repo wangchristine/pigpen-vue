@@ -4,8 +4,8 @@ export function postAsk(data) {
   return client.post("/ai/ask", data);
 }
 
-export function getLotteries() {
-  return client.get("/lotteries");
+export function getLotteries(params) {
+  return client.get("/lotteries", { params });
 }
 
 export function postLottery(data) {

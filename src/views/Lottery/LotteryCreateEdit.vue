@@ -34,10 +34,10 @@ onMounted(async () => {
 </script>
 
 <template>
-  <v-app-bar color="surface" :height="56" flat>
+  <v-app-bar color="surface" :height="64" flat>
     <v-app-bar-title>Lottery {{ isEditMode ? "Edit" : "Create" }}</v-app-bar-title>
   </v-app-bar>
-  <v-container class="lottery-page py-0 px-0" fluid>
+  <v-container class="page-container lottery-page py-0 px-0" fluid>
     <v-tabs v-model="tab" color="primary" height="56" class="lottery-tabs">
       <v-tab value="chat" class="lottery-tab">AI 分析助手</v-tab>
       <v-tab value="form" class="lottery-tab">表單區</v-tab>

@@ -82,6 +82,9 @@ const isAnnounceDateReady = (date) => new Date() >= date;
         <div>
           <span class="detail-label">建立日期</span>{{ formatDate(props.lottery.createdAt, "yyyy-MM-dd HH:mm:ss") }}
         </div>
+        <div>
+          <span class="detail-label">更新日期</span>{{ formatDate(props.lottery.updatedAt, "yyyy-MM-dd HH:mm:ss") }}
+        </div>
       </div>
       <div class="lottery-award"><span class="detail-label">獎項</span>{{ props.lottery.award }}</div>
     </div>
